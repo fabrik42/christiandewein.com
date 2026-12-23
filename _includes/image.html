@@ -5,8 +5,10 @@
 <figure class="article-image">
   <a href="{{ src }}">
     <picture>
+      {%- if size.webp %}
       <source type="image/webp" srcset="{{ base }}_w800.webp 800w, {{ base }}_w1600.webp 1600w" sizes="(max-width: 780px) calc(100vw - 48px), 712px">
-      <img src="{{ base }}_w800{{ ext }}" alt="{{ include.description }}"{% if size %} width="{{ size.width }}" height="{{ size.height }}"{% endif %} loading="lazy" decoding="async">
+      {%- endif %}
+      <img src="{% if size %}{{ base }}_w800{{ ext }}{% else %}{{ src }}{% endif %}"{% if size and size.webp == false %} srcset="{{ base }}_w800{{ ext }} 800w, {{ src }} {{ size.width }}w" sizes="(max-width: 780px) calc(100vw - 48px), 712px"{% endif %} alt="{{ include.description }}"{% if size %} width="{{ size.width }}" height="{{ size.height }}"{% endif %} loading="lazy" decoding="async">
     </picture>
   </a>
   <figcaption>{{ include.description }}</figcaption>

@@ -11,9 +11,7 @@
     <li>
       <div class="entry-heading">
         <a class="entry-title" href="{{ item.url }}">{{ item.title }}</a>
-        {%- if item.featured %} <span class="tag tag-featured">Featured</span>{% endif %}
-        {%- if item.format %} <span class="tag">{{ item.format }}</span>{% endif %}
-        {%- if item.language %} <span class="tag">{{ item.language }}</span>{% endif %}
+        {%- if item.featured %} <span class="entry-mark">Featured</span>{% endif %}
       </div>
       {%- for venue in item.venues %}
       <div class="entry-meta">
@@ -21,6 +19,8 @@
         {%- assign venue_year = venue.date | date: "%Y" %}
         {%- if venue.date and venue_year != group.name %}, {{ venue_year }}{% endif %}
         {%- if venue.media %} (<a href="{{ venue.media_url }}">{{ venue.media }}<span class="sr-only"> from {{ venue.name }}</span></a>){% endif %}
+        {%- if item.format %} · {{ item.format }}{% endif %}
+        {%- if item.language %} · {{ item.language }}{% endif %}
       </div>
       {%- endfor %}
     </li>

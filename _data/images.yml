@@ -2,33 +2,44 @@
 "/assets/mechanicon/mechanicon_header.jpg":
   width: 2048
   height: 1024
+  webp: false
 "/assets/uhk-review/back_0180.jpg":
   width: 4032
   height: 3024
+  webp: true
 "/assets/uhk-review/desk_0373.jpg":
   width: 4032
   height: 3024
+  webp: true
 "/assets/uhk-review/keycaps_0394.jpg":
   width: 2024
   height: 1364
+  webp: true
 "/assets/uhk-review/lol_0364.jpg":
   width: 4032
   height: 3024
+  webp: true
 "/assets/uhk-review/modified_keymap.png":
   width: 2760
   height: 1074
+  webp: true
 "/assets/uhk-review/negative_tilt_0193.jpg":
   width: 4032
   height: 3024
+  webp: true
 "/assets/uhk-review/onboarding_ergonomics.jpg":
   width: 1228
   height: 438
+  webp: true
 "/assets/uhk-review/thank_you_0177.jpg":
   width: 4032
   height: 3024
+  webp: true
 "/assets/uhk-review/uhk_agent.png":
   width: 2612
   height: 1402
+  webp: true
 "/assets/uhk-review/up_0192.jpg":
   width: 4032
   height: 3024
+  webp: true

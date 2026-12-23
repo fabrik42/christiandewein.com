@@ -3,10 +3,11 @@
 // --------------------------------------------
 
 // Layout
-$bp-mobile:  780px;
+$bp-tablet:  920px;
+$bp-mobile:  640px;
 $site-max:   1080px;
 $prose-max:  640px;
-$label-col:  200px; // left column: section labels, years, post details
+$label-col:  clamp(150px, 20vw, 200px); // left column: section labels, years, post details
 
 // Spacing
 $sp-1:  4px;
@@ -27,6 +28,7 @@ $fs-teaser: 20px;   // intro paragraph, list titles, blockquote
 $fs-label:  24px;   // section labels in the left column
 
 // Misc
+$col-gap:    clamp(24px, 5vw, 56px);
 $radius:     4px;
 $transition: 150ms ease-out;
 
@@ -198,7 +200,7 @@ code {
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0 auto;
-  padding: $sp-7 $sp-8;
+  padding: $sp-7 $col-gap;
   display: flex;
   flex-direction: column;
 }
@@ -292,7 +294,7 @@ code {
 .row {
   display: grid;
   grid-template-columns: $label-col minmax(0, 1fr);
-  gap: $sp-8;
+  gap: $col-gap;
   padding: $sp-6 0 $sp-7;
   border-top: 1px solid var(--line-1);
 
@@ -307,6 +309,10 @@ code {
   line-height: 1.15;
   font-weight: 400;
   margin: 0;
+
+  a {
+    text-decoration-color: transparent;
+  }
 }
 
 // --------------------------------------------
@@ -315,22 +321,26 @@ code {
 
 .home-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
-  gap: $sp-8;
-  align-items: end;
+  grid-template:
+    "title portrait" 1fr
+    "teaser portrait" auto / minmax(0, 1fr) clamp(180px, 27vw, 280px);
+  gap: $sp-7 $col-gap;
   padding-bottom: $sp-8;
 }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(72px, 13.5vw, 148px);
+  font-size: clamp(60px, 13.5vw, 148px);
   line-height: 0.9;
   letter-spacing: -0.04em;
   font-weight: 400;
-  margin: 0 0 $sp-7;
+  margin: 0;
+  grid-area: title;
+  align-self: end;
 }
 
 .page .hero-teaser {
+  grid-area: teaser;
   max-width: 560px;
   margin: 0;
   font-size: $fs-teaser;
@@ -344,6 +354,8 @@ code {
 }
 
 .home-portrait {
+  grid-area: portrait;
+  align-self: end;
   margin: 0;
   // The caption hangs below, so the photo lines up with the text next to it.
   position: relative;
@@ -374,17 +386,12 @@ code {
     margin-bottom: $sp-3;
   }
 
-  dt, span {
+  dt {
     color: var(--fg-3);
   }
 
   dd {
     margin: 0;
-  }
-
-  span {
-    margin-left: $sp-1;
-    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -431,19 +438,12 @@ p + .entries {
   gap: $sp-1 $sp-2;
 }
 
-.tag {
-  font-size: 13px;
-  line-height: 20px;
-  padding: 0 $sp-2;
-  color: var(--fg-2);
-  border: 1px solid var(--line-1);
-  border-radius: $radius;
-}
-
-.tag-featured {
-  color: var(--bg-1);
-  background: var(--fg-1);
-  border-color: var(--fg-1);
+.entry-mark {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--fg-3);
 }
 
 // --------------------------------------------
@@ -454,7 +454,10 @@ p + .entries {
   font-size: $fs-small;
   line-height: 1.5;
   color: var(--fg-3);
-  text-wrap: balance;
+
+  time {
+    white-space: nowrap;
+  }
 }
 
 .toc {
@@ -541,6 +544,40 @@ p + .entries {
   iframe {
     margin-bottom: $sp-4;
   }
+
+  pre {
+    overflow-x: auto;
+    margin: $sp-5 0;
+    padding: $sp-4 $sp-5;
+    font-family: var(--font-mono);
+    font-size: $fs-small;
+    line-height: 1.6;
+    background: var(--bg-2);
+    border: 1px solid var(--line-1);
+    border-radius: $radius;
+
+    code {
+      padding: 0;
+      font-size: inherit;
+      background: none;
+      border: 0;
+    }
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    margin: $sp-5 0;
+    border-collapse: collapse;
+    font-size: $fs-body;
+  }
+
+  th, td {
+    padding: $sp-2 $sp-5 $sp-2 0;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line-1);
+  }
 }
 
 .article-image {
@@ -596,8 +633,79 @@ p + .entries {
 }
 
 // --------------------------------------------
-// 404: go ahead, press the keys
+// Keycaps: go ahead, press them
 // --------------------------------------------
+
+.keycaps {
+  --travel: 10px;
+  display: flex;
+  gap: $sp-3;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--travel);
+  user-select: none;
+  -webkit-user-select: none;
+
+  > * {
+    height: clamp(84px, 24vw, 132px);
+    font-family: var(--font-display);
+    line-height: 1;
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    box-shadow: 0 var(--travel) 0 -1px var(--bg-2), 0 var(--travel) 0 0 var(--line-2);
+    cursor: pointer;
+    transition: transform 70ms ease-out, box-shadow 70ms ease-out;
+    background: var(--bg-1);
+  }
+
+  > :active {
+    transform: translateY(calc(var(--travel) - 2px));
+    box-shadow: 0 2px 0 -1px var(--bg-2), 0 2px 0 0 var(--line-2);
+  }
+}
+
+.keycaps-404 > * {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-size: clamp(48px, 13vw, 76px);
+}
+
+// The widths are those of real keys: 1u, 1.25u, 1.5u, 2u and 2.25u.
+.keycaps-years {
+  --travel: 7px;
+  gap: clamp(5px, 1vw, 8px);
+  margin: $sp-5 0;
+
+  > * {
+    flex: 1 1 0;
+    min-width: max-content;
+    white-space: nowrap;
+    height: clamp(64px, 11vw, 88px);
+    padding: clamp(7px, 1.4vw, 12px) clamp(5px, 1.6vw, 14px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 9px;
+  }
+
+  > :nth-child(2) { flex-grow: 1.25; }
+  > :nth-child(3) { flex-grow: 1.5; }
+  > :nth-child(4) { flex-grow: 2; }
+  > :nth-child(5) { flex-grow: 2.25; }
+
+  b {
+    font-size: clamp(22px, 4.4vw, 38px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  span {
+    font-family: var(--font-sans);
+    font-size: clamp(11px, 1.6vw, 13px);
+    color: var(--fg-3);
+  }
+}
 
 .error-page {
   padding: $sp-7 0;
@@ -608,40 +716,11 @@ p + .entries {
     line-height: 1.04;
     letter-spacing: -0.02em;
     font-weight: 400;
-    margin: $sp-8 0 $sp-4;
+    margin: $sp-7 0 $sp-4;
   }
 
   p {
     margin: 0 0 $sp-2;
-  }
-}
-
-.keycaps {
-  display: flex;
-  gap: $sp-3;
-  user-select: none;
-  -webkit-user-select: none;
-
-  span {
-    --travel: 10px;
-    display: grid;
-    place-items: center;
-    width: clamp(84px, 24vw, 132px);
-    aspect-ratio: 1;
-    font-family: var(--font-display);
-    font-size: clamp(48px, 13vw, 76px);
-    line-height: 1;
-    background: var(--bg-1);
-    border: 1px solid var(--line-2);
-    border-radius: 14px;
-    box-shadow: 0 var(--travel) 0 -1px var(--bg-2), 0 var(--travel) 0 0 var(--line-2);
-    cursor: pointer;
-    transition: transform 70ms ease-out, box-shadow 70ms ease-out;
-
-    &:active {
-      --travel: 2px;
-      transform: translateY(8px);
-    }
   }
 }
 
@@ -667,6 +746,18 @@ p + .entries {
 // Mobile adjustments
 // --------------------------------------------
 
+@media (max-width: $bp-tablet) {
+  // Long texts need the width more than the section list does.
+  .post-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $sp-5;
+  }
+
+  .toc {
+    display: none;
+  }
+}
+
 @media (max-width: $bp-mobile) {
   .site {
     padding: $sp-5;
@@ -682,6 +773,11 @@ p + .entries {
     justify-content: space-between;
     gap: 0 $sp-2;
     max-width: 440px;
+
+    @media (max-width: 350px) {
+      font-size: 13px;
+      gap: 0 $sp-1;
+    }
     font-size: $fs-small;
   }
 
@@ -700,26 +796,29 @@ p + .entries {
   }
 
   .home-hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: $sp-6;
-    padding-bottom: $sp-7;
+    grid-template:
+      "title title" auto
+      "teaser portrait" auto / minmax(0, 1fr) clamp(96px, 31vw, 180px);
+    gap: $sp-6 $sp-5;
+    padding-bottom: $sp-6;
   }
 
   .hero-title {
-    font-size: clamp(64px, 22vw, 120px);
-    margin-bottom: $sp-6;
+    font-size: clamp(60px, 21vw, 120px);
+  }
+
+  .page .hero-teaser {
+    font-size: clamp(16px, 4.7vw, 20px);
+    line-height: 1.5;
   }
 
   .home-portrait {
-    max-width: 200px;
+    align-self: start;
 
     figcaption {
       position: static;
+      margin-top: $sp-1;
     }
-  }
-
-  .toc {
-    display: none;
   }
 
   .post-aside {
@@ -751,6 +850,10 @@ p + .entries {
 
   .row {
     display: block;
+  }
+
+  .row-label, .post-aside {
+    margin-bottom: $sp-4;
   }
 
   figure, li, h2, h3 {

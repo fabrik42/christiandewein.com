@@ -17,8 +17,17 @@ Jekyll::Hooks.register :documents, :post_convert do |doc|
   # Org wraps includes in a paragraph, but a <figure> is not allowed in there.
   doc.content = doc.content.gsub(%r{<p>\s*(<figure.*?</figure>)\s*</p>}m, '\1')
 
-  # The first image is usually visible right away, so it should not wait.
-  doc.content = doc.content.sub(/\A(.{0,400}?<img [^>]*)loading="lazy"/m, '\1fetchpriority="high"') if doc.content.index("<figure").to_i < 200
+  # An image at the very top is visible right away, so it should not wait.
+  before, figure, after = doc.content.partition(%r{<figure.*?</figure>}m)
+  if before.gsub(/<[^>]+>/, "").strip.empty?
+    doc.content = before + figure.sub('loading="lazy"', 'fetchpriority="high"') + after
+  end
+
+  doc.content.scan(%r{<figure class="article-image">.*?</figure>}m) do |image|
+    next if image.match?(/src="[^"]+_w800\./)
+
+    Jekyll.logger.warn "Images:", "#{image[/src="([^"]+)"/, 1]} has no sizes yet, run bin/assets"
+  end
 
   # Do not contact third parties before the reader scrolls to the embed.
   doc.content = doc.content.gsub("<iframe ", '<iframe loading="lazy" ')

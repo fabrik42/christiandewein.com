@@ -2,19 +2,13 @@
 layout: default
 permalink: /
 ---
-{%- assign latest_talk = site.data.talks | first -%}
-{%- assign latest_podcast = site.data.podcasts | first -%}
-{%- assign latest_article = site.data.articles | first -%}
-{%- assign latest_linklist = site.tags.linklist | first -%}
 <article class="page page-home">
   <section class="home-hero">
-    <div>
-      <h1 class="hero-title">Hello, I'm Christian.</h1>
-      <p class="hero-teaser">
-        A software developer and engineering manager in Frankfurt, Germany.
-        CTO at <a href="https://ioki.com">ioki</a>, building <em>new mobility solutions</em> for the public transport of tomorrow.
-      </p>
-    </div>
+    <h1 class="hero-title">Hello, I'm Christian.</h1>
+    <p class="hero-teaser">
+      A software developer and engineering manager in Frankfurt, Germany.
+      CTO at <a href="https://ioki.com">ioki</a>, building <em>new mobility solutions</em> for the public transport of tomorrow.
+    </p>
     <figure class="home-portrait">
       <picture>
         <source type="image/webp" srcset="/assets/me_irl_w560.webp">
@@ -25,15 +19,33 @@ permalink: /
   </section>
 
   <section class="row">
+    <h2 class="row-label"><a href="/mechanicon">Mechanicon</a></h2>
+    <div>
+      <p>
+        I organize Europe's biggest mechanical keyboard conference.
+        It was never intended to grow this big: we hoped to attract about a dozen people. About 60 came to the first one.
+      </p>
+      <ul class="keycaps keycaps-years" aria-label="Attendees per year">
+        <li><b>60</b> <span>2016</span></li>
+        <li><b>150</b> <span>2017</span></li>
+        <li><b>250</b> <span>2018</span></li>
+        <li><b>380</b> <span>2023</span></li>
+        <li><b>400+</b> <span>2024</span></li>
+      </ul>
+      <p><a href="/mechanicon">Read the history of Mechanicon</a></p>
+    </div>
+  </section>
+
+  <section class="row">
     <h2 class="row-label">About me</h2>
     <div>
       <p>
-        My name is Christian Dewein.
         My passion is to work with great people, solving real problems and building high quality software.
       </p>
 
       <p>
         I am highly interested in programming tools, concepts, and of course, programming languages in general, especially my long time favorites Ruby, JavaScript, Elixir and Postgres.
+        Some people have a Zen garden, I have my <a href="https://emacs.christianbaeuerlein.com">Emacs configuration</a>.
       </p>
 
       <p>
@@ -48,12 +60,14 @@ permalink: /
   </section>
 
   <section class="row">
-    <h2 class="row-label">Latest</h2>
+    <h2 class="row-label">Selected</h2>
     <dl class="facts">
-      <div><dt>Podcast</dt><dd><a href="{{ latest_podcast.url }}">{{ latest_podcast.title }}</a> <span>{{ latest_podcast.year }}</span></dd></div>
-      <div><dt>Linklist</dt><dd><a href="{{ latest_linklist.url }}">{{ latest_linklist.title }}</a> <span>{{ latest_linklist.date | date: "%Y" }}</span></dd></div>
-      <div><dt>Article</dt><dd><a href="{{ latest_article.url }}">{{ latest_article.title }}</a> <span>{{ latest_article.year }}</span></dd></div>
-      <div><dt>Talk</dt><dd><a href="{{ latest_talk.url }}">{{ latest_talk.title }}</a> <span>{{ latest_talk.year }}</span></dd></div>
+      {%- for article in site.data.articles %}{% if article.featured %}
+      <div><dt>Article</dt><dd><a href="{{ article.url }}">{{ article.title }}</a></dd></div>
+      {%- endif %}{% endfor %}
+      {%- for talk in site.data.talks %}{% if talk.featured %}
+      <div><dt>{% if talk.format == "Video" %}Video{% else %}Talk{% endif %}</dt><dd><a href="{{ talk.url }}">{{ talk.title }}</a></dd></div>
+      {%- endif %}{% endfor %}
     </dl>
   </section>
 
