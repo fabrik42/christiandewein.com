@@ -1,0 +1,30 @@
+{%- comment -%}
+  A list of talks, podcasts or articles, grouped by year.
+  Parameters: items, preposition ("at" / "via")
+{%- endcomment -%}
+{%- assign years = include.items | group_by: "year" -%}
+{%- for group in years %}
+<section class="row">
+  <h2 class="row-label">{{ group.name }}</h2>
+  <ul class="entries">
+    {%- for item in group.items %}
+    <li>
+      <div class="entry-heading">
+        <a class="entry-title" href="{{ item.url }}">{{ item.title }}</a>
+        {%- if item.featured %} <span class="tag tag-featured">Featured</span>{% endif %}
+        {%- if item.format %} <span class="tag">{{ item.format }}</span>{% endif %}
+        {%- if item.language %} <span class="tag">{{ item.language }}</span>{% endif %}
+      </div>
+      {%- for venue in item.venues %}
+      <div class="entry-meta">
+        {{ include.preposition }} <a href="{{ venue.url }}">{{ venue.name }}</a>
+        {%- assign venue_year = venue.date | date: "%Y" %}
+        {%- if venue.date and venue_year != group.name %}, {{ venue_year }}{% endif %}
+        {%- if venue.media %} (<a href="{{ venue.media_url }}">{{ venue.media }}<span class="sr-only"> from {{ venue.name }}</span></a>){% endif %}
+      </div>
+      {%- endfor %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}

@@ -1,6 +1,13 @@
+{%- assign src = include.url | replace_first: "./assets", "/assets" -%}
+{%- assign size = site.data.images[src] -%}
+{%- assign ext = src | split: "." | last | prepend: "." -%}
+{%- assign base = src | replace_first: ext, "" -%}
 <figure class="article-image">
-  <a href="{{ include.url }}" title="{{ include.description }}" target="_blank">
-    <img src="{{ include.url | replace_first: '.jpg', '_w800.jpg' | replace_first: '.png', '_w800.png' }}" class="img-fluid" alt="{{ include.description }}">
+  <a href="{{ src }}">
+    <picture>
+      <source type="image/webp" srcset="{{ base }}_w800.webp 800w, {{ base }}_w1600.webp 1600w" sizes="(max-width: 780px) calc(100vw - 48px), 712px">
+      <img src="{{ base }}_w800{{ ext }}" alt="{{ include.description }}"{% if size %} width="{{ size.width }}" height="{{ size.height }}"{% endif %} loading="lazy" decoding="async">
+    </picture>
   </a>
   <figcaption>{{ include.description }}</figcaption>
 </figure>

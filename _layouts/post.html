@@ -1,11 +1,50 @@
 ---
 layout: default
 ---
+{%- assign is_linklist = false -%}
+{%- if page.tags contains "linklist" %}{% assign is_linklist = true %}{% endif -%}
 <article class="page post">
-  {{ content }}
-  {% if page.show_modified %}
-  <div class="post-date">Last updated {{ page.last_modified_at | date_to_long_string: "ordinal", "US" }}</div>
-  {% else %}
-  <div class="post-date">Published {{ page.date | date_to_long_string: "ordinal", "US" }}</div>
-  {% endif %}
+  <h1>{{ page.title }}</h1>
+  <div class="row">
+    <div class="post-aside">
+      <div class="post-meta">
+        {%- if page.show_modified %}
+        <div>Last updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date_to_long_string: "ordinal", "US" }}</time></div>
+        {%- else %}
+        <div>Published <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date_to_long_string: "ordinal", "US" }}</time></div>
+        {%- unless is_linklist %}
+        <div>{{ page.reading_minutes }} min read</div>
+        {%- endunless %}
+        {%- endif %}
+      </div>
+      {%- if page.sections.size > 3 and is_linklist == false and page.show_modified != true %}
+      <nav class="toc" aria-label="On this page">
+        <ol>
+          {%- for section in page.sections %}
+          <li><a href="#{{ section.id }}">{{ section.title }}</a></li>
+          {%- endfor %}
+        </ol>
+      </nav>
+      {%- endif %}
+    </div>
+    <div class="post-body">
+      {{ content }}
+    </div>
+  </div>
+  {%- unless page.show_modified %}
+  <section class="row">
+    <h2 class="row-label">{% if is_linklist %}More linklists{% else %}More articles{% endif %}</h2>
+    <ul class="entries">
+      {%- assign shown = 0 -%}
+      {%- for post in site.posts -%}
+        {%- assign other_linklist = false -%}
+        {%- if post.tags contains "linklist" %}{% assign other_linklist = true %}{% endif -%}
+        {%- if shown < 3 and post.url != page.url and other_linklist == is_linklist and post.show_modified != true %}
+      <li><a class="entry-title" href="{{ post.url }}">{{ post.title }}</a></li>
+          {%- assign shown = shown | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endunless %}
 </article>

@@ -2,25 +2,31 @@
 layout: default
 permalink: /
 ---
+{%- assign latest_talk = site.data.talks | first -%}
+{%- assign latest_podcast = site.data.podcasts | first -%}
+{%- assign latest_article = site.data.articles | first -%}
+{%- assign latest_linklist = site.tags.linklist | first -%}
 <article class="page page-home">
   <section class="home-hero">
-    <h1 class="hero-title">Hello, I'm Christian.</h1>
-    <p class="hero-teaser">
-      A software developer and engineering manager in Frankfurt, Germany.
-      <br/>
-      CTO at <a href="https://ioki.com">ioki</a>, building <em>new mobility solutions</em> for the public transport of tomorrow.
-    </p>
-  </section>
-
-  <section class="home-about">
+    <div>
+      <h1 class="hero-title">Hello, I'm Christian.</h1>
+      <p class="hero-teaser">
+        A software developer and engineering manager in Frankfurt, Germany.
+        CTO at <a href="https://ioki.com">ioki</a>, building <em>new mobility solutions</em> for the public transport of tomorrow.
+      </p>
+    </div>
     <figure class="home-portrait">
-      <img src="/assets/me_irl.jpg" alt="Christian Dewein Portrait" width="667" height="1000" loading="lazy" decoding="async">
+      <picture>
+        <source type="image/webp" srcset="/assets/me_irl_w560.webp">
+        <img src="/assets/me_irl.jpg" alt="Portrait of Christian Dewein" width="667" height="1000" fetchpriority="high">
+      </picture>
       <figcaption>That's me!</figcaption>
     </figure>
+  </section>
 
-    <div class="home-prose">
-      <div class="eyebrow">About me</div>
-
+  <section class="row">
+    <h2 class="row-label">About me</h2>
+    <div>
       <p>
         My name is Christian Dewein.
         My passion is to work with great people, solving real problems and building high quality software.
@@ -34,19 +40,42 @@ permalink: /
         I also love to be part of the tech community: visiting conferences and user groups, hosting and organizing meet-ups and giving talks.
       </p>
 
-      <p class="contact-line">
+      <p>
         If you want to know what I am doing right now, check out my <a href="/now"><code>/now</code></a> page.
-        Or say hello at <code><a href="mailto:{{ site.email }}">{{ site.email }}</a></code>.
+        Or say hello at <a href="mailto:{{ site.email }}"><code>{{ site.email }}</code></a>.
       </p>
-
-      <div class="social-row">
-        <span class="social-links">Find me elsewhere</span>
-        <ul class="social-list">
-          <li><a href="https://github.com/fabrik42"><span class="social-where">GitHub</span><span class="social-handle">fabrik42</span></a></li>
-          <li><a href="https://www.linkedin.com/in/christian-dewein"><span class="social-where">LinkedIn</span><span class="social-handle">christian-dewein</span></a></li>
-          <li><a rel="me" href="https://mastodon.social/@fabrik42"><span class="social-where">Mastodon</span><span class="social-handle">@fabrik42</span></a></li>
-        </ul>
-      </div>
     </div>
   </section>
+
+  <section class="row">
+    <h2 class="row-label">Latest</h2>
+    <dl class="facts">
+      <div><dt>Podcast</dt><dd><a href="{{ latest_podcast.url }}">{{ latest_podcast.title }}</a> <span>{{ latest_podcast.year }}</span></dd></div>
+      <div><dt>Linklist</dt><dd><a href="{{ latest_linklist.url }}">{{ latest_linklist.title }}</a> <span>{{ latest_linklist.date | date: "%Y" }}</span></dd></div>
+      <div><dt>Article</dt><dd><a href="{{ latest_article.url }}">{{ latest_article.title }}</a> <span>{{ latest_article.year }}</span></dd></div>
+      <div><dt>Talk</dt><dd><a href="{{ latest_talk.url }}">{{ latest_talk.title }}</a> <span>{{ latest_talk.year }}</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="row">
+    <h2 class="row-label">Find me elsewhere</h2>
+    <dl class="facts">
+      <div><dt>GitHub</dt><dd><a rel="me" href="https://github.com/fabrik42">fabrik42</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a rel="me" href="https://www.linkedin.com/in/christian-dewein">christian-dewein</a></dd></div>
+      <div><dt>Mastodon</dt><dd><a rel="me" href="https://mastodon.social/@fabrik42">@fabrik42</a></dd></div>
+    </dl>
+  </section>
 </article>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ site.author.name | jsonify }},
+  "alternateName": ["Christian Bäuerlein", "fabrik42"],
+  "url": {{ site.url | append: "/" | jsonify }},
+  "image": {{ "/assets/me_irl.jpg" | absolute_url | jsonify }},
+  "jobTitle": "CTO",
+  "worksFor": { "@type": "Organization", "name": "ioki", "url": "https://ioki.com" },
+  "sameAs": {{ site.social.links | jsonify }}
+}
+</script>

@@ -1,55 +1,68 @@
-- year : 2025
-  date: 2025-10-06
-  title: "Es ist Mechanicon!"
-  occassion: Click! Clack! Hack! Podcast
-  occassion_url: https://www.clickclackhack.de
-  slides_url: https://www.clickclackhack.de/112.html
+# title, year, url: required. Optional: format (Slides/Video), language, featured.
+# venues: name, url, date and optionally media + media_url for slides/video of that occasion.
 
-- year : 2024
-  date: 2024-07-01
-  title: "Das war die Mechanicon 2024"
-  occassion: Click! Clack! Hack! Podcast
-  occassion_url: https://www.clickclackhack.de
-  slides_url: https://www.clickclackhack.de/099.html
+- title: "Es ist Mechanicon!"
+  year: 2025
+  url: https://www.clickclackhack.de/112.html
+  venues:
+    - name: Click! Clack! Hack! Podcast
+      url: https://www.clickclackhack.de
+      date: 2025-10-06
 
-- year : 2024
-  date: 2024-06-12
-  title: "Mechanicon 2024 (mit Christian Dewein)"
-  occassion: Click! Clack! Hack! Podcast
-  occassion_url: https://www.clickclackhack.de
-  slides_url: https://www.clickclackhack.de/097.html
+- title: Das war die Mechanicon 2024
+  year: 2024
+  url: https://www.clickclackhack.de/099.html
+  venues:
+    - name: Click! Clack! Hack! Podcast
+      url: https://www.clickclackhack.de
+      date: 2024-07-01
 
-- year : 2023
-  date: 2023-11-10
-  title: "Emacs"
-  occassion: "FOCUS ON: Linux"
-  occassion_url: https://focusonlinux.podigee.io/
-  slides_url: https://focusonlinux.podigee.io/70-emacs
+- title: Mechanicon 2024 (mit Christian Dewein)
+  year: 2024
+  url: https://www.clickclackhack.de/097.html
+  venues:
+    - name: Click! Clack! Hack! Podcast
+      url: https://www.clickclackhack.de
+      date: 2024-06-12
 
-- year : 2023
-  date: 2023-02-06
-  title: "Das war die Mechanicon (German)"
-  occassion: Click! Clack! Hack! Podcast
-  occassion_url: https://www.clickclackhack.de
-  slides_url: https://www.clickclackhack.de/056.html
+- title: Emacs
+  year: 2023
+  url: https://focusonlinux.podigee.io/70-emacs
+  venues:
+    - name: "FOCUS ON: Linux"
+      url: https://focusonlinux.podigee.io/
+      date: 2023-11-10
 
-- year : 2023
-  date: 2023-01-09
-  title: "Community Talks: Christian Bäuerlein (German)"
-  occassion: Click! Clack! Hack! Podcast
-  occassion_url: https://www.clickclackhack.de
-  slides_url: https://www.clickclackhack.de/054.html
+- title: Das war die Mechanicon
+  year: 2023
+  url: https://www.clickclackhack.de/056.html
+  language: German
+  venues:
+    - name: Click! Clack! Hack! Podcast
+      url: https://www.clickclackhack.de
+      date: 2023-02-06
 
-- year : 2022
-  date: 2022-12-12
-  title: "Christian Bäuerlein: ioki digital mobility"
-  occassion: Geomob Podcast
-  occassion_url: https://thegeomob.com
-  slides_url: https://thegeomob.com/podcast/episode-159
+- title: "Community Talks: Christian Bäuerlein"
+  year: 2023
+  url: https://www.clickclackhack.de/054.html
+  language: German
+  venues:
+    - name: Click! Clack! Hack! Podcast
+      url: https://www.clickclackhack.de
+      date: 2023-01-09
 
-- year : 2022
-  date: 2022-02-28
-  title: Demand-responsive transport @ioki
-  occassion: IT@DB - IT Experts Podcast
-  occassion_url: https://podcasts.apple.com/us/podcast/it-db-it-experts-podcast/id1462447493
-  slides_url: https://open.spotify.com/episode/1SH945c2nK1IFy90qYIyty?si=ILsNkz1mSVqkPtJ-mWnq-Q&nd=1
+- title: "Christian Bäuerlein: ioki digital mobility"
+  year: 2022
+  url: https://thegeomob.com/podcast/episode-159
+  venues:
+    - name: Geomob Podcast
+      url: https://thegeomob.com
+      date: 2022-12-12
+
+- title: Demand-responsive transport @ioki
+  year: 2022
+  url: https://open.spotify.com/episode/1SH945c2nK1IFy90qYIyty?si=ILsNkz1mSVqkPtJ-mWnq-Q&nd=1
+  venues:
+    - name: IT@DB - IT Experts Podcast
+      url: https://podcasts.apple.com/us/podcast/it-db-it-experts-podcast/id1462447493
+      date: 2022-02-28

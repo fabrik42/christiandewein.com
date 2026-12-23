@@ -2,18 +2,9 @@
 layout: page
 title: Podcasts
 permalink: /podcasts
-description: Podcasts where I was a guest at, talking about different topics.
+description: Podcasts where I was a guest, talking about different topics.
 ---
 
 <h1>Podcasts</h1>
 
-<ul class="list">
-  {% for podcast in site.data.podcasts %}
-  <li>
-    <a class="list-title" href="{{ podcast.slides_url }}">{{ podcast.title }}</a>
-    <span class="list-meta">
-      via <a href="{{ podcast.occassion_url }}">{{ podcast.occassion }}</a>, {{ podcast.year }}
-    </span>
-  </li>
-  {% endfor %}
-</ul>
+{% include entries.html items=site.data.podcasts preposition="via" %}

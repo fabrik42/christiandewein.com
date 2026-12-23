@@ -273,19 +273,16 @@ Final adjustments, so this file can be required in the Spacemacs config file.
 bundle exec jekyll build
 netlify deploy --prod --dir ./_site
 #+end_src
-** Create thumbs for articles
-#+begin_src sh :tangle no
-cd ./assets/uhk-review
-rm *_w800.jpg
-convert "*.jpg" -resize 800x -set filename:area "%t_w800" %[filename:area].jpg
-convert "*.png" -resize 800x -set filename:area "%t_w800" %[filename:area].png
+** Create thumbs and share cards
+Run this after adding an image or a post, or after changing a title. It creates the image sizes, the image dimensions in =_data/images.yml= and the share cards (=og:image=) for all pages without an own image. Only missing files are created, use =--force= to rebuild all of them. Requires ImageMagick.
 
-cd ../..
-cd ./assets/mechanicon
-rm *_w800.jpg
-convert "*.jpg" -resize 800x -set filename:area "%t_w800" %[filename:area].jpg
-convert "*.png" -resize 800x -set filename:area "%t_w800" %[filename:area].png
+#+begin_src sh :tangle no
+bin/assets
 #+end_src
+
+Images in a new directory below =assets= need to be added to =sources= in =bin/assets=.
+** What happens to the exported posts
+[[file:_plugins/hooks.rb]] cleans up the HTML exported by Org-Mode and collects the sections and the reading time of a post for the layout.
 
 #+RESULTS:
 
