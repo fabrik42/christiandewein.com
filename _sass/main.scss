@@ -309,10 +309,6 @@ code {
   line-height: 1.15;
   font-weight: 400;
   margin: 0;
-
-  a {
-    text-decoration-color: transparent;
-  }
 }
 
 // --------------------------------------------
@@ -671,44 +667,6 @@ p + .entries {
   font-size: clamp(48px, 13vw, 76px);
 }
 
-// The widths are those of real keys: 1u, 1.25u, 1.5u, 1.75u, 2u, 2.25u and 2.75u.
-.keycaps-years {
-  --travel: 7px;
-  gap: clamp(5px, 1vw, 8px);
-  margin: $sp-5 0;
-
-  > * {
-    flex: 1 1 0;
-    min-width: max-content;
-    white-space: nowrap;
-    height: clamp(64px, 11vw, 88px);
-    padding: clamp(7px, 1.4vw, 12px) clamp(5px, 1.6vw, 14px);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    border-radius: 9px;
-  }
-
-  > :nth-child(2) { flex-grow: 1.25; }
-  > :nth-child(3) { flex-grow: 1.5; }
-  > :nth-child(4) { flex-grow: 1.75; }
-  > :nth-child(5) { flex-grow: 2; }
-  > :nth-child(6) { flex-grow: 2.25; }
-  > :nth-child(7) { flex-grow: 2.75; }
-
-  b {
-    font-size: clamp(22px, 4.4vw, 38px);
-    font-weight: 400;
-    letter-spacing: -0.02em;
-  }
-
-  span {
-    font-family: var(--font-sans);
-    font-size: clamp(11px, 1.6vw, 13px);
-    color: var(--fg-3);
-  }
-}
-
 .error-page {
   padding: $sp-7 0;
 
@@ -757,22 +715,6 @@ p + .entries {
 
   .toc {
     display: none;
-  }
-}
-
-@media (max-width: 760px) {
-  // Two rows: four keys, then three.
-  .keycaps-years {
-    flex-wrap: wrap;
-    row-gap: 14px;
-
-    > * {
-      flex-basis: 18%;
-    }
-
-    > :nth-child(n + 5) {
-      flex-basis: 25%;
-    }
   }
 }
 
