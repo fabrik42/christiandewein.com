@@ -427,19 +427,19 @@ p + .entries {
   }
 }
 
-.entry-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: $sp-1 $sp-2;
-}
-
-.entry-mark {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 18px;
-  line-height: 1;
-  color: var(--fg-3);
+// A small keycap with a star, see the 404 page for its bigger siblings.
+.featured-key {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 20px;
+  margin-left: $sp-1;
+  vertical-align: 1px;
+  color: var(--bg-1);
+  background: var(--fg-1);
+  border-radius: 5px;
+  box-shadow: 0 2px 0 0 var(--fg-3);
 }
 
 // --------------------------------------------

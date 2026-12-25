@@ -11,7 +11,7 @@
     <li>
       <div class="entry-heading">
         <a class="entry-title" href="{{ item.url }}">{{ item.title }}</a>
-        {%- if item.featured %} <span class="entry-mark">Featured</span>{% endif %}
+        {%- if item.featured %} <span class="featured-key" title="Featured"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 1.2l2.1 4.4 4.8.6-3.5 3.3.9 4.8L8 11.9l-4.3 2.4.9-4.8L1.1 6.2l4.8-.6z"/></svg><span class="sr-only">Featured</span></span>{% endif %}
       </div>
       {%- for venue in item.venues %}
       <div class="entry-meta">
