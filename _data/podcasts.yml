@@ -1,6 +1,15 @@
 # title, year, url: required. Optional: format (Slides/Video), language, featured.
 # venues: name, url, date and optionally media + media_url for slides/video of that occasion.
 
+- title: "C-RadaR Oktober 2026: Frankfurter Buchmesse, mechanische Tastaturen und die Mechanicon"
+  year: 2026
+  url: https://www.c-radar.de/2026/10/c-radar-oktober-2026-frankfurter-buchmesse-mechanische-tastaturen-und-die-mechanicon/
+  language: German
+  venues:
+    - name: C-RadaR
+      url: https://www.c-radar.de
+      date: 2026-10-18
+
 - title: "Es ist Mechanicon!"
   year: 2025
   url: https://www.clickclackhack.de/112.html
