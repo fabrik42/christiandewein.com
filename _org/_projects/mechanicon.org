@@ -7,6 +7,8 @@ order: 1
 
 The [[https://mechanicon.io][Mechanicon]] is Europe’s biggest meetup/conference for people interested in mechanical keyboards.
 
-We started out with about 60 people in 2016, grew to 150 people in 2017, 250 in 2018, and 2023 we were about 380 attendees with visitors from all over Europe!
+We started out with about 60 people in 2016, grew to 150 people in 2017, 250 in 2018, and in 2026 we were about 630 attendees with visitors from all over Europe!
+
+Since 2026 it is run by a non-profit association, the [[https://mechanicon.io/verein][Mechanicon – Verein für Eingabegerätekultur e.V.]], and I am one of its three chairs.
 
 At its core, it is still a [[https://www.meetup.com/mechanical-keyboard-meetup-rhein-main][user group of keyboard enthusiasts]].

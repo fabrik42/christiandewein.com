@@ -1,0 +1,30 @@
+{%- comment -%}
+  A list of talks, podcasts or articles, grouped by year.
+  Parameters: items, preposition ("at" / "via")
+{%- endcomment -%}
+{%- assign years = include.items | group_by: "year" -%}
+{%- for group in years %}
+<section class="row">
+  <h2 class="row-label">{{ group.name }}</h2>
+  <ul class="entries">
+    {%- for item in group.items %}
+    <li>
+      <div class="entry-heading">
+        <a class="entry-title" href="{{ item.url }}">{{ item.title }}</a>
+        {%- if item.featured %} <span class="featured-key" title="Featured"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 1.2l2.1 4.4 4.8.6-3.5 3.3.9 4.8L8 11.9l-4.3 2.4.9-4.8L1.1 6.2l4.8-.6z"/></svg><span class="sr-only">Featured</span></span>{% endif %}
+      </div>
+      {%- for venue in item.venues %}
+      <div class="entry-meta">
+        {{ include.preposition }} <a href="{{ venue.url }}">{{ venue.name }}</a>
+        {%- assign venue_year = venue.date | date: "%Y" %}
+        {%- if venue.date and venue_year != group.name %}, {{ venue_year }}{% endif %}
+        {%- if venue.media %} (<a href="{{ venue.media_url }}">{{ venue.media }}<span class="sr-only"> from {{ venue.name }}</span></a>){% endif %}
+        {%- if item.format %} · {{ item.format }}{% endif %}
+        {%- if item.language %} · {{ item.language }}{% endif %}
+      </div>
+      {%- endfor %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}

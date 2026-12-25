@@ -1,65 +1,66 @@
-- year: 2024
-  title: Publishing on the web with Jekyll, Emacs and Org-Mode
-  url: https://www.christiandewein.com/publishing-with-jekyll-emacs-org-mode
-  via: myself
-  via_url: https://www.christiandewein.com
+# Articles on this site use a relative url. Linklists are added automatically (tag: linklist).
 
-- year: 2024
-  title: The History of Mechanicon
-  url: https://www.christiandewein.com/mechanicon
-  via: myself
-  via_url: https://www.christiandewein.com
+- title: Publishing on the web with Jekyll, Emacs and Org-Mode
+  year: 2024
+  url: /publishing-with-jekyll-emacs-org-mode
 
-- year: 2019
-  title: The ultimate Ultimate Hacking Keyboard Review
-  url: https://www.christiandewein.com/ultimate-hacking-keyboard-review
-  via: myself
-  via_url: https://www.christiandewein.com
+- title: The History of Mechanicon
+  year: 2024
+  url: /mechanicon
 
-- year: 2018
-  title: Signing React Native Android APKs on Microsoft App Center
+- title: The ultimate Ultimate Hacking Keyboard Review
+  year: 2019
+  url: /ultimate-hacking-keyboard-review
+
+- title: Signing React Native Android APKs on Microsoft App Center
+  year: 2018
   url: https://medium.com/@fabrik42/signing-react-native-android-apks-with-keystore-on-microsoft-app-center-b46664f42f3a
-  via: medium
-  via_url: https://medium.com/@fabrik42
+  venues:
+    - name: medium
+      url: https://medium.com/@fabrik42
 
-- year: 2018
-  title: My Productivity Boosters — A random collection of tricks and tools
+- title: My Productivity Boosters — A random collection of tricks and tools
+  year: 2018
   url: https://dev.to/fabrik42/my-productivity-boosters--a-random-collection-of-tricks-and-tools--what-are-yours-28fm
-  via: dev.to
-  via_url: https://dev.to/fabrik42
+  venues:
+    - name: dev.to
+      url: https://dev.to/fabrik42
 
-- year: 2017
-  title: Actionable Core Values for your Engineering Team
-  url: https://www.christiandewein.com/actionable-core-values-for-your-engineering-team
-  via: myself
-  via_url: https://www.christiandewein.com
+- title: Actionable Core Values for your Engineering Team
+  year: 2017
+  url: /actionable-core-values-for-your-engineering-team
 
-- year: 2014
-  title: Cleaner AngularJS Directives With Curried Functions
+- title: Cleaner AngularJS Directives With Curried Functions
+  year: 2014
   url: https://medium.com/@fabrik42/cleaner-angularjs-directives-with-curried-functions-57a63c895da5#.q2lfm6zpf
-  via: medium
-  via_url: https://medium.com/@fabrik42
+  venues:
+    - name: medium
+      url: https://medium.com/@fabrik42
 
-- year: 2012
-  title: Using HTML Microdata to enhance your Google search results
+- title: Using HTML Microdata to enhance your Google search results
+  year: 2012
   url: https://web.archive.org/web/20160925153416/http://blog.flinc.org/flinc-using-html-microdata-to-enhance-your-google-search-results/
-  via: flinc Blog
-  via_url: https://web.archive.org/web/20180811180701/http://blog.flinc.org/
+  venues:
+    - name: flinc Blog
+      url: https://web.archive.org/web/20180811180701/http://blog.flinc.org/
 
-- year: 2010
-  title: Introducing acts_as_api
+- title: Introducing acts_as_api
+  year: 2010
   url: https://web.archive.org/web/20130223063145/http://blog.flinc.org/introducing-acts_as_api/
-  via: flinc Blog
-  via_url: https://web.archive.org/web/20180811180701/http://blog.flinc.org/
+  venues:
+    - name: flinc Blog
+      url: https://web.archive.org/web/20180811180701/http://blog.flinc.org/
 
-- year: 2009
-  title: Expand Your Development Skills With Creative Tech Projects
+- title: Expand Your Development Skills With Creative Tech Projects
+  year: 2009
   url: https://www.smashingmagazine.com/2009/08/expand-your-horizons-with-other-tech-projects/
-  via: Smashing Magazine
-  via_url: https://www.smashingmagazine.com/
+  venues:
+    - name: Smashing Magazine
+      url: https://www.smashingmagazine.com/
 
-- year: 2009
-  title: How To Automate Optimization and Deployment Of Static Content
+- title: How To Automate Optimization and Deployment Of Static Content
+  year: 2009
   url: https://www.smashingmagazine.com/2009/07/how-to-automate-optimization-and-deployment-of-static-content/
-  via: Smashing Magazine
-  via_url: https://www.smashingmagazine.com/
+  venues:
+    - name: Smashing Magazine
+      url: https://www.smashingmagazine.com/

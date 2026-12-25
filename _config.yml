@@ -10,6 +10,7 @@ description: >
 markdown: kramdown
 
 sass:
+  style: compressed
   quiet_deps: true
   silence_deprecations:
     - import
@@ -31,16 +32,19 @@ defaults:
     values:
       layout: "default"
       image:
-        path: "/assets/social-link-image.jpg"
-        width: 2048
-        height: 1028
+        path: "/assets/social/default.jpg"
+        width: 1200
+        height: 630
         alt: "Christian Dewein"
 
 exclude:
   - README.org
   - slides_backup
+  - bin
+  - assets/fonts/*.ttf # only used by bin/assets
 
 include:
+  - _headers
   - _redirects
 
 # Social / SEO settings
@@ -58,5 +62,5 @@ social:
   name: Christian Dewein
   links:
     - https://mastodon.social/@fabrik42
-    - https://www.linkedin.com/in/christian-baeuerlein
+    - https://www.linkedin.com/in/christian-dewein
     - https://github.com/fabrik42

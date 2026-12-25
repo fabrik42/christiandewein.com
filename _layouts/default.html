@@ -5,10 +5,12 @@
     {% if page.title %}<title>{{ page.title }} by {{ site.title }}</title>
     {% else %}<title>{{ site.title }}</title>{% endif %}
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="keywords" content="christian, dewein, baeuerlein, bäuerlein, bauerlein, fabrik42, frankfurt, ruby, ioki">
-    <link rel="preload" href="/assets/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="preload" href="/assets/fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="stylesheet" href="/assets/css/styles.css">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFAF7">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15161A">
+    <link rel="preload" href="/assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/styles.css?v={{ site.time | date: '%s' }}">
 
     {% seo title=false %}
     {% feed_meta %}
@@ -18,27 +20,27 @@
     <link rel="manifest" href="/assets/favicon/site.webmanifest">
   </head>
   <body>
+    <a class="skip-link" href="#content">Skip to content</a>
     <div class="site">
       <header class="site-header">
         <a class="wordmark" href="/">Christian Dewein</a>
-        <nav class="site-nav">
-          {% assign n = page.name %}
-          <a href="/"{% if n == 'index.html' %} class="is-active"{% endif %}>About</a>
-          <a href="/now"{% if page.url == '/now' %} class="is-active"{% endif %}>Now</a>
-          <a href="/projects"{% if n == 'projects.html' %} class="is-active"{% endif %}>Projects</a>
-          <a href="/talks"{% if n == 'talks.html' %} class="is-active"{% endif %}>Talks</a>
-          <a href="/podcasts"{% if n == 'podcasts.html' %} class="is-active"{% endif %}>Podcasts</a>
-          <a href="/articles"{% if n == 'articles.html' %} class="is-active"{% endif %}>Articles</a>
+        <nav class="site-nav" aria-label="Main">
+          {%- assign section = page.url -%}
+          {%- if page.collection == "posts" and page.url != "/now" %}{% assign section = "/articles" %}{% endif -%}
+          {%- assign links = "About:/,Now:/now,Projects:/projects,Talks:/talks,Podcasts:/podcasts,Articles:/articles" | split: "," -%}
+          {%- for link in links -%}
+          {%- assign parts = link | split: ":" %}
+          <a href="{{ parts[1] }}"{% if parts[1] == page.url %} aria-current="page"{% elsif parts[1] == section %} aria-current="true"{% endif %}>{{ parts[0] }}</a>
+          {%- endfor %}
         </nav>
       </header>
 
-      <main class="site-main">
+      <main class="site-main" id="content">
         {{ content }}
       </main>
 
       <footer class="site-footer">
         <a href="/imprint">Imprint</a>
-        <span>•</span>
         <a href="/feed.xml">RSS Feed</a>
       </footer>
     </div>

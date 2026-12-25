@@ -2,16 +2,18 @@
 layout: page
 title: Projects
 permalink: /projects
-description: Different projects I likes to spend my time with.
+description: Different projects I like to spend my time with.
 ---
 
 <h1>Projects</h1>
 
-<p class="text-muted">
+<p class="lead">
   You can find more of my projects on my <a href="https://github.com/fabrik42">GitHub profile</a>.
 </p>
 
 {% for project in site.projects %}
-<h2>{{ project.name }}</h2>
-{{ project.content }}
+<section class="row">
+  <h2 class="row-label">{{ project.name }}</h2>
+  <div>{{ project.content }}</div>
+</section>
 {% endfor %}
