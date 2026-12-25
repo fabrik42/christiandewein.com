@@ -24,3 +24,5 @@ Over the last years, I did quite some travelling. I like to explore nature and e
 I love being part of Frankfurt's meetup scene. I organize a couple meetups myself and visit even more. I also like to serve as a host for other meetups at my company.
 
 Most notably I organize the [[./mechanicon][Mechanicon - Europe's biggest mechanical keyboard conference]].
+
+I also volunteer at conferences like [[https://leaddev.com/leaddev-berlin/][LeadDev Berlin]] and [[https://leaddev.com/leadingeng-berlin/][LeadingEng Berlin]]. So far, I have helped out three times as a co-host for discussion rounds and networking sessions.

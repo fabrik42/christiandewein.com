@@ -1,5 +1,4 @@
 # Articles on this site use a relative url. Linklists are added automatically (tag: linklist).
-# Entries with "featured: true" also show up on the home page, same for talks.
 
 - title: Publishing on the web with Jekyll, Emacs and Org-Mode
   year: 2024
@@ -12,7 +11,6 @@
 - title: The ultimate Ultimate Hacking Keyboard Review
   year: 2019
   url: /ultimate-hacking-keyboard-review
-  featured: true
 
 - title: Signing React Native Android APKs on Microsoft App Center
   year: 2018
@@ -31,7 +29,6 @@
 - title: Actionable Core Values for your Engineering Team
   year: 2017
   url: /actionable-core-values-for-your-engineering-team
-  featured: true
 
 - title: Cleaner AngularJS Directives With Curried Functions
   year: 2014

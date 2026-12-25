@@ -19,28 +19,10 @@ permalink: /
   </section>
 
   <section class="row">
-    <h2 class="row-label">Mechanicon</h2>
-    <div>
-      <p>
-        I organize Europe's biggest mechanical keyboard conference with about 630 attendees at the last event.
-      </p>
-      <p>
-        Since 2026 it is run by a non-profit association, the <a href="https://mechanicon.io/verein"><span lang="de">Mechanicon – Verein für Eingabegerätekultur e.V.</span></a>, and I am one of its three chairs.
-      </p>
-      <p><a href="https://mechanicon.io">Learn more about Mechanicon</a></p>
-    </div>
-  </section>
-
-  <section class="row">
     <h2 class="row-label">About me</h2>
     <div>
       <p>
         My passion is to work with great people, solving real problems and building high quality software.
-      </p>
-
-      <p>
-        I am highly interested in programming tools, concepts, and of course, programming languages in general, especially my long time favorites Ruby, JavaScript, Elixir and Postgres.
-        Some people have a Zen garden, I have my <a href="https://emacs.christianbaeuerlein.com">Emacs configuration</a>.
       </p>
 
       <p>
@@ -55,15 +37,16 @@ permalink: /
   </section>
 
   <section class="row">
-    <h2 class="row-label">Selected</h2>
-    <dl class="facts">
-      {%- for article in site.data.articles %}{% if article.featured %}
-      <div><dt>Article</dt><dd><a href="{{ article.url }}">{{ article.title }}</a></dd></div>
-      {%- endif %}{% endfor %}
-      {%- for talk in site.data.talks %}{% if talk.featured %}
-      <div><dt>{% if talk.format == "Video" %}Video{% else %}Talk{% endif %}</dt><dd><a href="{{ talk.url }}">{{ talk.title }}</a></dd></div>
-      {%- endif %}{% endfor %}
-    </dl>
+    <h2 class="row-label">Mechanicon</h2>
+    <div>
+      <p>
+        I organize Europe's biggest mechanical keyboard conference with about 630 attendees at the last event.
+      </p>
+      <p>
+        Since 2026 it is run by a non-profit association, the <a href="https://mechanicon.io/verein"><span lang="de">Mechanicon – Verein für Eingabegerätekultur e.V.</span></a>, and I am one of its three chairs.
+      </p>
+      <p><a href="https://mechanicon.io">Learn more about Mechanicon</a></p>
+    </div>
   </section>
 
   <section class="row">
