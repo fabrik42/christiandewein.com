@@ -1,6 +1,4 @@
-This favicon was generated using the following graphics from Twitter Twemoji:
+The favicon shows the initials "cd" (also: change directory), set in Instrument Serif Italic.
 
-- Graphics Title: 2b50.svg
-- Graphics Author: Copyright 2020 Twitter, Inc and other contributors (https://github.com/twitter/twemoji)
-- Graphics Source: https://github.com/twitter/twemoji/blob/master/assets/svg/2b50.svg
-- Graphics License: CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- Source: favicon.svg, the PNG files and /favicon.ico are rendered from the same drawing
+- Font: Instrument Serif, SIL Open Font License 1.1 (https://github.com/Instrument/instrument-serif)
