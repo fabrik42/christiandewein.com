@@ -13,6 +13,7 @@
 - title: "Es ist Mechanicon!"
   year: 2025
   url: https://www.clickclackhack.de/112.html
+  language: German
   venues:
     - name: Click! Clack! Hack! Podcast
       url: https://www.clickclackhack.de
@@ -21,6 +22,7 @@
 - title: Das war die Mechanicon 2024
   year: 2024
   url: https://www.clickclackhack.de/099.html
+  language: German
   venues:
     - name: Click! Clack! Hack! Podcast
       url: https://www.clickclackhack.de
@@ -29,6 +31,7 @@
 - title: Mechanicon 2024 (mit Christian Dewein)
   year: 2024
   url: https://www.clickclackhack.de/097.html
+  language: German
   venues:
     - name: Click! Clack! Hack! Podcast
       url: https://www.clickclackhack.de
